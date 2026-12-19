@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pourboire Nova</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Sora:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<main class="shell">
+  <header class="head">
+    <p class="tag">Nova · calcul de pourboire</p>
+    <h1>Pourboire</h1>
+  </header>
+
+  <div class="grid">
+    <section class="panel controls" aria-label="Saisie">
+      <div class="field">
+        <label class="label" for="bill">Montant de l'addition</label>
+        <div class="bill-row">
+          <input id="bill" type="text" inputmode="decimal" autocomplete="off" placeholder="0" value="18 500">
+          <select id="cur" aria-label="Devise">
+            <option value="XOF">FCFA</option>
+            <option value="EUR">€</option>
+            <option value="USD">$</option>
+          </select>
+        </div>
+        <p class="hint" id="hint">Montant d'exemple, remplacez-le par le vôtre.</p>
+      </div>
+
+      <div class="field">
+        <div class="label-row">
+          <span class="label" id="tipLabel">Pourboire</span>
+          <output id="tipVal" for="tipRange">10 %</output>
+        </div>
+        <div class="chips" role="group" aria-labelledby="tipLabel" id="chips"></div>
+        <input id="tipRange" type="range" min="0" max="30" step="1" value="10" aria-labelledby="tipLabel">
+      </div>
+
+      <div class="field">
+        <span class="label" id="pplLabel">Nombre de personnes</span>
+        <div class="stepper" role="group" aria-labelledby="pplLabel">
+          <button class="step" id="minus" type="button" aria-label="Une personne de moins">−</button>
+          <output id="ppl" aria-live="polite">2</output>
+          <button class="step" id="plus" type="button" aria-label="Une personne de plus">+</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel result" aria-label="Résultat" aria-live="polite">
+      <div class="ring">
+        <svg viewBox="0 0 240 240" aria-hidden="true">
+          <circle class="ticks" cx="120" cy="120" r="112"></circle>
+          <circle class="track" cx="120" cy="120" r="96"></circle>
+          <circle class="arc" id="arc" cx="120" cy="120" r="96"></circle>
+        </svg>
+        <div class="core">
+          <span class="label">Par personne</span>
+          <span id="perPerson">0</span>
+          <span class="unit" data-cur>FCFA</span>
+        </div>
+      </div>
+
+      <dl class="rows">
+        <div class="row"><dt>Pourboire</dt><dd><span id="tipAmt">0</span><span class="u" data-cur>FCFA</span></dd></div>
+        <div class="row big"><dt>Total à régler</dt><dd><span id="total">0</span><span class="u" data-cur>FCFA</span></dd></div>
+        <div class="row"><dt>Pourboire par personne</dt><dd><span id="tipEach">0</span><span class="u" data-cur>FCFA</span></dd></div>
+      </dl>
+      <p class="note" id="note"></p>
+    </section>
+  </div>
+</main>
+
+<script src="script.js"></script>
+</body>
+</html>
