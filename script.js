@@ -15,7 +15,7 @@
   var shown = {};
 
   var arc = $('arc');
-  arc.style.strokeDasharray = CIRC;
+  arc.style.strokeDasharray = CIRC;  
   arc.style.strokeDashoffset = CIRC;
 
   function fmt(n) {
